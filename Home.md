@@ -1,4 +1,4 @@
-Welcome to the Griffin-Trace wiki.
+Welcome to the Griffin Trace wiki. The provided documents demonstrate how to install and run Griffin Trace, including running test programs. We also provide example outputs - both for the system log and for the annotated Griffin Trace results.
 
 # Contents:
 * [Installing Griffin Trace](https://github.com/TJAndHisStudents/Griffin-Trace/wiki/Installing-Griffin-Trace)
