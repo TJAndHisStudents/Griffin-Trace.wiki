@@ -11,3 +11,9 @@ To build and install the Griffin kernel on your system, pull the Griffin kernel 
    ```$ make modules_install install```
 
 Note that you may need sudo access for the third command.
+
+# Running
+
+The next page demonstrates how to run the Griffin Trace program, and how to run the example tests:
+
+* [Running Griffin Trace](https://github.com/TJAndHisStudents/Griffin-Trace/wiki/Running-Griffin-Trace)
