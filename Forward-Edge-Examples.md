@@ -1,12 +1,55 @@
-# System Call Trigger
+# Annotated Traces
 
-Truncated trace:
+Start of trace:
 
 ```
-tbd
+process: tgid=1473, cmd=attack-call.out
+thread: tgid=1473, pid=1473
+xpage: tgid=1473, base=400000, size=1000
+xpage: tgid=1473, base=7ffff7ddc000, size=20000
+xpage: tgid=1473, base=7ffff7ffa000, size=2000
+xpage: tgid=1473, base=7ffff7bdb000, size=201000
+xpage: tgid=1473, base=7ffff7832000, size=3a9000
+buffer: pid=1473, size=752
+  PSB packet found
+  block: 7ffff7ddd190
+  block: 7ffff7de0750
+  [...]
 ```
 
-Output from "dmesg":
+Entering `main`, which calls `invalid` (the illegal function address):
+
+```
+  [...]
+  block: 7ffff7853b01
+  block: 400530 : main
+  block: 40051b : invalid
+  block: 4003e0
+  block: 4003e6
+  block: 4003d0
+  block: 7ffff7df02f0
+  [...]
+```
+
+Ending the program:
+
+```
+  [...]
+  block: 7ffff7deb003
+  block: 4004c0 : __do_global_dtors_aux
+  block: 4004c9
+  block: 400440 : deregister_tm_clones
+  block: 400470
+  block: 4004d2
+  block: 7ffff7deb00a
+  block: 7ffff7deb013
+  block: 7ffff7deb01f
+  block: 4005c4 : _fini
+  block: 7ffff7deb028
+  [...]
+```
+
+# System Call Trigger - `dmesg` output
 
 ```
 [329899.006887] pt: offline: attack-call.out registered
@@ -28,15 +71,7 @@ Output from "dmesg":
 [329899.119556] pt: offline:  registered
 ```
 
-# Shadow Stack Trigger
-
-Truncated trace:
-
-```
-tbd
-```
-
-Output from "dmesg":
+# Shadow Stack Trigger - `dmesg` output
 
 ```
 [329902.119664] pt: offline: attack-call.out registered
@@ -51,15 +86,7 @@ Output from "dmesg":
 [329902.205513] pt: offline:  registered
 ```
 
-# Forward Edge Trigger
-
-Truncated trace:
-
-```
-tbd
-```
-
-Output from "dmesg":
+# Forward Edge Trigger - `dmesg` output
 
 ```
 [329905.205371] pt: offline: attack-call.out registered
