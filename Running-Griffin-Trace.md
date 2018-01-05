@@ -46,5 +46,5 @@ sudo bash annotate-forward-edge.sh
 
 Each test triggers at least one system call. The shadow-stack test causes a shadow stack violation, and the forward-edge test causes a forward edge violation. Depending on which "triggers" are set (which conditions to watch for), different traces will be returned from Griffin Trace.
 
-* [Shadow Stack Program Output](https://github.com/TJAndHisStudents/Griffin-Trace/wiki/Shadow-Stack-Examples)
-* [Forward Edge Output](https://github.com/TJAndHisStudents/Griffin-Trace/wiki/Forward-Edge-Examples)
+* [Shadow Stack Example](https://github.com/TJAndHisStudents/Griffin-Trace/wiki/Shadow-Stack-Examples)
+* [Forward Edge Example](https://github.com/TJAndHisStudents/Griffin-Trace/wiki/Forward-Edge-Examples)
