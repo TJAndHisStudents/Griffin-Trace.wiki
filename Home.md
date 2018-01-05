@@ -1,6 +1,7 @@
 Welcome to the Griffin-Trace wiki.
 
 # Contents:
-* Installing Griffin Trace
-* Running Griffin Trace
-* Griffin Trace Result Examples
+* [Installing Griffin Trace](https://github.com/TJAndHisStudents/Griffin-Trace/wiki/Installing-Griffin-Trace)
+* [Running Griffin Trace](https://github.com/TJAndHisStudents/Griffin-Trace/wiki/Running-Griffin-Trace)
+* [Shadow Stack Example](https://github.com/TJAndHisStudents/Griffin-Trace/wiki/Shadow-Stack-Examples)
+* [Forward Edge Example](https://github.com/TJAndHisStudents/Griffin-Trace/wiki/Forward-Edge-Examples)
