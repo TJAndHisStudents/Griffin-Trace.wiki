@@ -1,12 +1,48 @@
-# System Call Trigger
+# Annotated Traces
 
-Truncated trace:
+Start of trace:
 
 ```
-tbd
+process: tgid=1430, cmd=attack-return.out
+thread: tgid=1430, pid=1430
+xpage: tgid=1430, base=400000, size=1000
+xpage: tgid=1430, base=7ffff7ddc000, size=20000
+xpage: tgid=1430, base=7ffff7ffa000, size=2000
+xpage: tgid=1430, base=7ffff7a33000, size=3a9000
+buffer: pid=1430, size=960
+  PSB packet found
+  block: 7ffff7ddd190
+  block: 7ffff7de0750
+  [...]
 ```
 
-Output from "dmesg":
+Program `main` function:
+
+```
+  [...]
+  block: 7ffff7a54b01
+  block: 40055e : main
+  block: 400420
+  block: 400426
+  block: 400400
+  block: 7ffff7df02f0
+  [...]
+```
+
+Calling `trampoline` function from `main`:
+
+```
+  [...]
+  block: 7ffff7a9eb05
+  block: 400578
+  block: 400546 : trampoline
+  block: 400420
+  block: 7ffff7a9e9f0
+  [...]
+```
+
+
+# System Call Trigger - `dmesg` output
 
 ```
 [329848.107256] pt: offline: attack-return.out registered
@@ -25,15 +61,7 @@ Output from "dmesg":
 [329848.224407] pt: offline:  registered
 ```
 
-# Shadow Stack Trigger
-
-Truncated trace:
-
-```
-tbd
-```
-
-Output from "dmesg":
+# Shadow Stack Trigger - `dmesg` output
 
 ```
 [329851.224733] pt: offline: attack-return.out registered
@@ -49,15 +77,7 @@ Output from "dmesg":
 [329851.303994] pt: offline:  registered
 ```
 
-# Forward Edge Trigger
-
-Truncated trace:
-
-```
-tbd
-```
-
-Output from "dmesg":
+# Forward Edge Trigger - `dmesg` output
 
 ```
 [329851.308371] pt: Printing buffer #5 to 0, size (4224)
