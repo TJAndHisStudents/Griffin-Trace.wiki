@@ -28,6 +28,8 @@ To run the Griffin tests, you'll run the bash scripts that automate the test pro
 
 ## Run the tests
 
+Change your working directory to `./griffin-tests/`, then run the following scripts:
+
 ```
 sudo bash shadow-stack.sh
 sudo bash forward-edge.sh
