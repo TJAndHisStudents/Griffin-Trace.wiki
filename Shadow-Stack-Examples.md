@@ -17,6 +17,8 @@ python ./griffin-trace-annotator/annotate_griffin_trace.py ./attack-return-shado
 
 # Annotated Traces
 
+When viewing the traces, you'll receive all of the basic blocks in the order that they were executed. These blocks will also note when PLT trampolines and system calls are executed.
+
 Start of trace:
 
 ```
@@ -31,6 +33,12 @@ buffer: pid=1430, size=960
   block: 7ffff7ddd190
   block: 7ffff7de0750
   [...]
+```
+
+Identifying system calls in the trace:
+
+```
+
 ```
 
 Program `main` function:
