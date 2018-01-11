@@ -17,6 +17,8 @@ python ./griffin-trace-annotator/annotate_griffin_trace.py ./attack-call-fwd-edg
 
 # Annotated Traces
 
+When viewing the traces, you'll receive all of the basic blocks in the order that they were executed. These blocks will also note when PLT trampolines and system calls are executed.
+
 Start of trace:
 
 ```
@@ -32,6 +34,22 @@ buffer: pid=1473, size=752
   block: 7ffff7ddd190
   block: 7ffff7de0750
   [...]
+```
+
+Identifying system calls in the trace:
+
+```
+  [...]
+  block: 7ffff790b619
+  syscall: 7ffff790b620
+  block: 7ffff790b620
+  [...]
+```
+
+Identifying trampoline calls in the trace:
+
+```
+tbd
 ```
 
 Entering `main`, which calls `invalid` (the illegal function address):
