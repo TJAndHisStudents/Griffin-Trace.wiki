@@ -46,12 +46,6 @@ Identifying system calls in the trace:
   [...]
 ```
 
-Identifying trampoline calls in the trace:
-
-```
-tbd
-```
-
 Entering `main`, which calls `invalid` (the illegal function address):
 
 ```
