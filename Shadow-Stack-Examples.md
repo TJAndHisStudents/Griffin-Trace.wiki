@@ -38,7 +38,11 @@ buffer: pid=1430, size=960
 Identifying system calls in the trace:
 
 ```
-
+  [...]
+  block: 7ffff7b0c619
+  syscall: 7ffff7b0c620
+  block: 7ffff7b0c620
+  [...]
 ```
 
 Program `main` function:
