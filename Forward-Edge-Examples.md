@@ -1,3 +1,10 @@
+# Previous Steps
+
+If you just found your way to this page first, you can view the previous steps before diving into reviewing the Griffin Trace results:
+
+- [Installing Griffin](https://github.com/TJAndHisStudents/Griffin-Trace/wiki/Installing-Griffin-Trace)
+- [Running Griffin](https://github.com/TJAndHisStudents/Griffin-Trace/wiki/Running-Griffin-Trace)
+
 # Collecting Parseable Traces
 
 Change your working directory to `./griffin-tests/`, then run the following commands, or just run the `annotate-forward-edge.sh` bash script.
