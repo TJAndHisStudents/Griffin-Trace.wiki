@@ -8,6 +8,42 @@
 1. Reset monitoring to stop Griffin:
 	```$ echo -e "\x00" | tee /sys/kernel/debug/pt_monitor```
 
+## API Options
+
+You can decide which events trigger a trace record event. Right now, the Griffin Trace API supports reporting traces on all system calls, forward-edge violations, shadow stack violations, and at the conclusion of the program run.
+
+### General API usage
+
+You'll activate tracing for an event by sending an integer to the a file that corresponds to the given trace event.
+
+You will need to set the API option after defining the program name, but before running the program. Here's an example:
+
+```
+# Run the test with forward edge capture
+echo -n attack-return.out > /sys/kernel/debug/pt_monitor
+echo -n 3 > /sys/kernel/debug/pt_trace_fwd_edge
+./attack-return.out
+echo -e "\x00" | tee /sys/kernel/debug/pt_monitor
+```
+
+### System Call API
+
+Right now, the system call API only supports values between 1 and 3, which means that it will print N buffers before the event and N buffers after, where N is your selected value between the bounds;
+
+```
+echo -n 2 > /sys/kernel/debug/pt_trace_syscall
+```
+
+### Forward-Edge & Shadow Stack
+
+Right now, the forward-edge and shadow stack APIs only support values between 1 and 6, which means that they will print N buffers before the event, where N is your chosen number.
+
+```
+echo -n 3 > /sys/kernel/debug/pt_trace_shadow_stack
+echo -n 1 > /sys/kernel/debug/pt_trace_fwd_edge
+```
+
+
 # Reviewing the Trace
 
 To read over the trace, you can run the PT trace tool provided in our Griffin kernel patch. The tool is located in tools/pt/ within the Griffin kernel.
