@@ -26,6 +26,14 @@ echo -n 3 > /sys/kernel/debug/pt_trace_fwd_edge
 echo -e "\x00" | tee /sys/kernel/debug/pt_monitor
 ```
 
+#### A note on API size limitations
+
+As of now, the Griffin API creates buffers that are 4M in size (*). In order to keep up with longer running programs, we limit the total number of allocated buffers to restrict the total size of memory used by the kernel at any given time.
+
+Because the buffers are so large, we only store 6 buffers at once. Therefore, there are limits on how many buffers that can be printed back when an event triggers. These limits are detailed below for each API call.
+
+(*) Griffin stores 2M of PT data, plus a page size (4096 B), which requires a 4M block of kernel memory to store.
+
 ### System Call API
 
 Right now, the system call API only supports values between 1 and 3, which means that it will print N buffers before the event and N buffers after, where N is your selected value between the bounds;
@@ -58,9 +66,11 @@ Then you can use the tool to produce a legible trace:
 
 This will produce a fairly large trace depending on the program, so you may want to feed the output into another file.
 
-# Running Griffin Trace Tests
+# Running Griffin Trace Unit Tests
 
-To run the Griffin tests, you'll run the bash scripts that automate the test process. Some programs are not specified exactly by location (gcc, dmesg, sleep), but should work as long as all these programs are accessible to the current user.
+To run the Griffin unit tests (*), you can run the bash scripts that automate the test process. Alternatively, you can also load the latest versions of the tests in the code, and run the commands line-by-line. (See `./griffin-tests/shadow-stack.sh` and `./griffin-tests/forward-edge.sh` respectively.)
+
+(*) "Unit test" is a misnomer - we aren't actually generating unit tests, but we're instead providing and testing fully worked examples that can be used to construct your own scripts for your programs.
 
 ## Run the tests
 
