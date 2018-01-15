@@ -85,12 +85,15 @@ Ending the program:
   [...]
 ```
 
-# System Call Trigger - `dmesg` output
+# Debugging the Griffin Trace
+
+This section is optional. Griffin Trace produces debug information that is accessible by reading the `dmesg` output, but this information is not necessary for parsing the trace information. Example debug output is provided below.
+
+## System Call Trigger - `dmesg` output
 
 ```
 [329899.006887] pt: offline: attack-call.out registered
-[329899.012561] pt: tracing system calls: 1 -> 1
-[329899.017245] pt: tracing system calls: 1 -> 1
+[329899.012561] pt: tracing system calls, width of 1
 [329899.029466] pt:   System call captured. Will print to log.
 [329899.035223] pt: Adding buffer for #4, size (40)
 [329899.039929] pt: Adding buffer for #5, size (784)
@@ -107,26 +110,11 @@ Ending the program:
 [329899.119556] pt: offline:  registered
 ```
 
-# Shadow Stack Trigger - `dmesg` output
-
-```
-[329902.119664] pt: offline: attack-call.out registered
-[329902.125152] pt: tracing shadow stack CFI violations: 2 -> 2
-[329902.138969] pt: Adding buffer for #4, size (40)
-[329902.143707] pt: Adding buffer for #5, size (768)
-[329902.171986] pt: Adding buffer for #0, size (40)
-[329902.176720] pt: Adding buffer for #1, size (624)
-[329902.182880] pt: Adding buffer for #2, size (40)
-[329902.187571] pt: Adding buffer for #3, size (7840)
-[329902.196224] pt: forward-edge violation: 0 -> 65535 (40051b)
-[329902.205513] pt: offline:  registered
-```
-
-# Forward Edge Trigger - `dmesg` output
+## Forward Edge Trigger - `dmesg` output
 
 ```
 [329905.205371] pt: offline: attack-call.out registered
-[329905.211037] pt: tracing fwd edge CFI violations: 2 -> 2
+[329905.211037] pt: tracing fwd edge CFI violations, width of 2
 [329905.229170] pt: Adding buffer for #4, size (40)
 [329905.233903] pt: Adding buffer for #5, size (768)
 [329905.256234] pt: Adding buffer for #0, size (40)
