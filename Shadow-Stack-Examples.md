@@ -76,3 +76,7 @@ Calling `trampoline` function from `main`:
   block: 7ffff7a9e9f0
   [...]
 ```
+
+# Debugging
+
+If you run into any issues with the Griffin traces, you can check the `dmesg` output for debug information. The expected debug information is provided at [Debugging Griffin Trace](https://github.com/TJAndHisStudents/Griffin-Trace/wiki/Debugging-Griffin-Trace).
