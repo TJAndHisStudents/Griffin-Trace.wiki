@@ -32,11 +32,19 @@ As of now, the Griffin API creates buffers that are 4M in size (*). In order to 
 
 Because the buffers are so large, we only store 6 buffers at once. Therefore, there are limits on how many buffers that can be printed back when an event triggers. These limits are detailed below for each API call.
 
-(*) Griffin stores 2M of PT data, plus a page size (4096 B), which requires a 4M block of kernel memory to store.
+(*) Griffin stores 2M of PT data per buffer, plus a page size (4096 B), which requires a 4M block of kernel memory to store.
+
+### Process End API
+
+The process end API supports values between 1 and 6, which means that it will print the N leading buffers prior to the process conclusion:
+
+```
+echo -n 6 > /sys/kernel/debug/pt_trace_proc_end
+```
 
 ### System Call API
 
-Right now, the system call API only supports values between 1 and 3, which means that it will print N buffers before the event and N buffers after, where N is your selected value between the bounds;
+Right now, the system call API only supports values between 1 and 3, which means that it will print N buffers before the event and N buffers after, where N is your selected value between the bounds:
 
 ```
 echo -n 2 > /sys/kernel/debug/pt_trace_syscall
