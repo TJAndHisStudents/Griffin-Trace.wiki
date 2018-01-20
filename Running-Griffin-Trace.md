@@ -26,13 +26,13 @@ echo -n 3 > /sys/kernel/debug/pt_trace_fwd_edge
 echo -e "\x00" | tee /sys/kernel/debug/pt_monitor
 ```
 
-#### A note on API size limitations
+#### A note on the buffer size
 
-As of now, the Griffin API creates buffers that are 4M in size (*). In order to keep up with longer running programs, we limit the total number of allocated buffers to restrict the total size of memory used by the kernel at any given time.
+As of now, the Griffin API creates buffers that are 64KB in size (*). In order to keep up with longer running programs, we limit the total number of allocated buffers to restrict the total size of memory used by the kernel at any given time.
 
-Because the buffers are so large, we only store 6 buffers at once. Therefore, there are limits on how many buffers that can be printed back when an event triggers. These limits are detailed below for each API call.
+Currently, we can store up to 6 buffers at once, but due to PT's efficient data storage, these buffers can store thousands of block addresses.
 
-(*) Griffin stores 2M of PT data per buffer, plus a page size (4096 B), which requires a 4M block of kernel memory to store.
+(*) Griffin Trace stores 64KB of PT data per buffer, plus a page size (4096 B), which requires a 128KB block of kernel memory to store.
 
 ### Process End API
 
