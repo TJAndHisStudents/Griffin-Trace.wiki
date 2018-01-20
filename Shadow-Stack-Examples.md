@@ -7,20 +7,7 @@ If you just found your way to this page first, you can view the previous steps b
 
 # Collecting Parseable Traces
 
-Change your working directory to `./griffin-tests/`, then run the following commands, or just run the `annotate-shadow-stack.sh` bash script.
-
-```
-# Generate the readelf output for shadow stack
-readelf --wide -s attack-return.out > ./attack-return-readelf
-
-# Generate the parsed log file from the direct PT output
-../tools/pt/pt ./attack-return-syscall.log > ./attack-return-syscall.parsed.log
-../tools/pt/pt ./attack-return-shadow-stack.log > ./attack-return-shadow-stack.parsed.log
-
-# Generate annotated griffin traces for shadow stack
-python ./griffin-trace-annotator/annotate_griffin_trace.py ./attack-return-syscall.parsed.log ./attack-return-readelf > attack-return-syscall.annotated.log
-python ./griffin-trace-annotator/annotate_griffin_trace.py ./attack-return-shadow-stack.parsed.log ./attack-return-readelf > attack-return-shadow-stack.annotated.log
-```
+Change your working directory to `./griffin-tests/`, then run the `annotate-shadow-stack.sh` bash script.
 
 # Annotated Traces
 
@@ -65,13 +52,13 @@ Program `main` function:
   [...]
 ```
 
-Calling `trampoline` function from `main`:
+Calling `trampoline` function from `main` - where the violation occurs. The program expects to exit here, but instead calls `trampoline`:
 
 ```
   [...]
   block: 7ffff7a9eb05
   block: 400578
-  block: 400546 : trampoline
+  block: 400546 : trampoline : Shadow Stack Violation
   block: 400420
   block: 7ffff7a9e9f0
   [...]
